@@ -1,0 +1,22 @@
+WITH Auditoria_Precos AS (
+    SELECT 
+        f.ID_Evento,
+        f.Data,
+        f.Prestador,
+        p.Descricao AS Procedimento,
+        f.Valor_Cobrado,
+        -- Calculando a média do procedimento usando Window Function (funciona no SQLite)
+        AVG(f.Valor_Cobrado) OVER(PARTITION BY f.Cod_Procedimento) AS Media_Mercado
+    FROM fato_eventos f
+    JOIN dim_procedimentos p ON f.Cod_Procedimento = p.Cod_Procedimento
+)
+SELECT 
+    *,
+    (Valor_Cobrado / Media_Mercado) AS Multiplicador_Sobre_Media,
+    CASE 
+        WHEN Valor_Cobrado > (Media_Mercado * 3) THEN 'Alerta: Abuso Crítico'
+        WHEN Valor_Cobrado > (Media_Mercado * 1.5) THEN 'Alerta: Acima da Média'
+        ELSE 'Normal'
+    END AS Status_Auditoria
+FROM Auditoria_Precos
+ORDER BY Multiplicador_Sobre_Media DESC

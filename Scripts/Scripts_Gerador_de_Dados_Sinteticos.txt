@@ -1,0 +1,51 @@
+Gerador de Dados Sintéticos (Python)
+
+import pandas as pd
+import numpy as np
+import random
+from datetime import datetime, timedelta
+
+# Configurações iniciais
+n_registros = 5000
+prestadores = ['Hospital Santa Luzia', 'Clínica ProSaúde', 'Laboratório Exame', 'Hospital do Coração', 'Centro de Imagem']
+procedimentos = {
+    '10101012': ['Consulta Eletiva', 'Consulta', 80, 150],
+    '40301010': ['Hemograma Complete', 'Laboratorial', 15, 45],
+    '30101101': ['Ressonância Magnética', 'Imagem', 450, 1200],
+    '10101039': ['Consulta em PA', 'Consulta', 120, 200],
+    '40801018': ['Raio-X Tórax', 'Imagem', 60, 150]
+}
+
+# Gerando Tabela de Eventos (Fato)
+data_base = []
+for i in range(n_registros):
+    cod_proc = random.choice(list(procedimentos.keys()))
+    proc_info = procedimentos[cod_proc]
+    valor_base = random.uniform(proc_info[2], proc_info[3])
+    
+    # Simulando um "Outlier" (Fraude ou erro de cobrança)
+    if random.random() > 0.98: 
+        valor_base = valor_base * 5 
+        
+    data_base.append({
+        'ID_Evento': i + 1,
+        'Data': datetime(2023, 1, 1) + timedelta(days=random.randint(0, 365)),
+        'ID_Beneficiario': random.randint(1000, 1500),
+        'Prestador': random.choice(prestadores),
+        'Cod_Procedimento': cod_proc,
+        'Valor_Cobrado': round(valor_base, 2),
+        'Valor_Glosa': round(valor_base * random.choice([0, 0, 0, 0, 0.1, 1]), 2)
+    })
+
+df_fato = pd.DataFrame(data_base)
+
+# Gerando Tabela de Procedimentos (Dimensão)
+df_proc = pd.DataFrame([
+    {'Cod_Procedimento': k, 'Descricao': v[0], 'Grupo': v[1]} for k, v in procedimentos.items()
+])
+
+# Exportando
+df_fato.to_csv('fato_eventos.csv', index=False)
+df_proc.to_csv('dim_procedimentos.csv', index=False)
+
+print("Arquivos gerados com sucesso: fato_eventos.csv e dim_procedimentos.csv")

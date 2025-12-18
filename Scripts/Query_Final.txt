@@ -1,0 +1,13 @@
+SELECT 
+    f.Data,
+    f.Prestador,
+    p.Descricao AS Procedimento,
+    p.Grupo,
+    COUNT(f.ID_Evento) AS Qtd_Procedimentos,
+    SUM(f.Valor_Cobrado) AS Valor_Total_Cobrado,
+    SUM(f.Valor_Glosa) AS Valor_Total_Glosado,
+    SUM(f.Valor_Cobrado) / COUNT(f.ID_Evento) AS Ticket_Medio,
+    (SUM(f.Valor_Glosa) * 100.0 / SUM(f.Valor_Cobrado)) AS Percentual_Glosa
+FROM fato_eventos f
+JOIN dim_procedimentos p ON f.Cod_Procedimento = p.Cod_Procedimento
+GROUP BY f.Data, f.Prestador, p.Descricao, p.Grupo
