@@ -16,5 +16,5 @@ Análise de dados estruturados no padrão TISS para identificar gargalos finance
 * Identificação de prestadores específicos com alta taxa de retrabalho no faturamento.
 
 ## 📂 Como visualizar
-1. Os scripts SQL estão na pasta `/scripts`.
-2. O arquivo do Power BI está em `/power-bi`.
+1. Os scripts SQL estão na pasta `/Scripts`.
+2. O arquivo do Power BI está em `/Power-BI`.
