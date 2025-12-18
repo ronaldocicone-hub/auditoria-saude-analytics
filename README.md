@@ -1,6 +1,6 @@
 # Auditoria de Contas Médicas e Sinistralidade
 
-![Dashboard de Auditoria](images/seu_print_principal.png)
+![Dashboard de Auditoria](Imagens/Analise_de_Auditoria_em_Saude_Suplementar.PNG)
 
 ## 📌 Contexto do Negócio
 Análise de dados estruturados no padrão TISS para identificar gargalos financeiros e eficiência de rede credenciada em uma operadora de saúde.
